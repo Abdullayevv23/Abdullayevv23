@@ -12,9 +12,9 @@
 
 ## GitHub activity
 
-![Public repos 1, Stars 0, Forks 0, Followers 0, Following 0 · No language data yet](assets/generated/stats.svg)
+![Public repos 1, Stars 0, Forks 0, Followers 0, Following 0 · JavaScript 1](assets/generated/stats.svg)
 
-![2 contributions over 369 days](assets/generated/snake.svg)
+![5 contributions over 369 days](assets/generated/snake.svg)
 
 ## Contact
 
