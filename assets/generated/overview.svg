@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="217" viewBox="0 0 1040 217" role="img">
+<title>About and technical focus</title>
+<style>
+text{font-family:'JetBrains Mono',Consolas,'Liberation Mono',monospace}
+@media (prefers-reduced-motion:no-preference){}
+</style>
+<rect x="1" y="1" width="1038" height="215" fill="#030B07" stroke="#1B3928" stroke-width="2" rx="18"/>
+<text x="40" y="43" fill="#39FF88" font-size="20" >$ cat about.txt</text><text x="40" y="83" fill="#E6F7EB" font-size="21" >I build multilingual websites, searchable catalogs and the admin tools</text><text x="40" y="116" fill="#E6F7EB" font-size="21" >behind them.</text><rect x="40" y="135" width="308" height="44" rx="8" fill="#091A11" stroke="#1B3928"/><text x="53" y="163" fill="#39FF88" font-size="20" >&gt;</text><text x="79" y="163" fill="#E6F7EB" font-size="19" >Interface design</text><rect x="366" y="135" width="308" height="44" rx="8" fill="#091A11" stroke="#1B3928"/><text x="379" y="163" fill="#39FF88" font-size="20" >&gt;</text><text x="405" y="163" fill="#E6F7EB" font-size="19" >Content management</text><rect x="692" y="135" width="308" height="44" rx="8" fill="#091A11" stroke="#1B3928"/><text x="705" y="163" fill="#39FF88" font-size="20" >&gt;</text><text x="731" y="163" fill="#E6F7EB" font-size="19" >API integration</text>
+</svg>

@@ -280,9 +280,23 @@ const cellsText = ["~/stack", ...tech].map((item, i) => {
   </g>`;
 });
 svg("stack", rows * 64 + 24, "Technology stack", cellsText.join(""));
+const focus = (p.specializations ?? []).map(clean).filter(Boolean);
+const lines = clean(p.bio).match(/.{1,72}(?:\s|$)|\S{72}/gu) ?? [];
+const focusRows = Math.ceil(focus.length / 3);
+const y0 = 83 + lines.length * 33;
+svg("overview", y0 + focusRows * 54 + 14, "About and technical focus",
+  label(40, 43, "$ cat about.txt", 20, accent) +
+  lines.map((line, i) => label(40, 83 + i * 33, line, 21, text)).join("") +
+  focus.map((item, i) => {
+    const x = 40 + i % 3 * 326;
+    const y = y0 + Math.floor(i / 3) * 54;
+    return `<rect x="${x}" y="${y-14}" width="308" height="44" rx="8" fill="${surface}" stroke="${border}"/>` +
+      label(x + 13, y + 14, ">", 20, accent) +
+      label(x + 39, y + 14, item, fit(item, 256, 19), text);
+  }).join(""));
 const readme =
   [
-    "![Profile of " + md(name) + "](" + folder + "/banner.svg)",
+    pages ? "[![Profile of " + md(name) + "](" + folder + "/banner.svg)](" + pages + ")" : "![Profile of " + md(name) + "](" + folder + "/banner.svg)",
     [
       pages && "**[Open portfolio ↗](" + pages + ")**",
       "[Repositories](" + base + "?tab=repositories)",
@@ -290,8 +304,7 @@ const readme =
     ]
       .filter(Boolean)
       .join("  ·  "),
-    md(p.bio),
-    asList(p.specializations) && "**Focus**  " + asList(p.specializations),
+    (lines.length || focus.length) && "![" + md(p.bio) + " · " + asList(focus) + "](" + folder + "/overview.svg)",
     theme.sections?.stack !== false &&
       tech.length &&
       "![Stack · " + asList(p.technologies) + "](" + folder + "/stack.svg)",
