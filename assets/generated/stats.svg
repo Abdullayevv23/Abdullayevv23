@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="208" viewBox="0 0 1040 208" role="img">
+<title>Public repository statistics and primary languages</title>
+<style>
+text{font-family:'JetBrains Mono',Consolas,'Liberation Mono',monospace}
+@media (prefers-reduced-motion:no-preference){}
+</style>
+<rect x="1" y="1" width="1038" height="206" fill="#030B07" stroke="#1B3928" stroke-width="2" rx="18"/>
+<text x="40" y="47" fill="#8BB69A" font-size="19" >Public repos</text><text x="40" y="94" fill="#39FF88" font-size="34" font-weight="bold">1</text><text x="238" y="47" fill="#8BB69A" font-size="19" >Stars</text><text x="238" y="94" fill="#E6F7EB" font-size="34" font-weight="bold">0</text><text x="436" y="47" fill="#8BB69A" font-size="19" >Forks</text><text x="436" y="94" fill="#E6F7EB" font-size="34" font-weight="bold">0</text><text x="634" y="47" fill="#8BB69A" font-size="19" >Followers</text><text x="634" y="94" fill="#E6F7EB" font-size="34" font-weight="bold">0</text><text x="832" y="47" fill="#8BB69A" font-size="19" >Following</text><text x="832" y="94" fill="#E6F7EB" font-size="34" font-weight="bold">0</text>
+<path d="M40 110H1000" stroke="#1B3928"/>
+<text x="40" y="145" fill="#8BB69A" font-size="16" letter-spacing="1.5">PRIMARY LANGUAGE</text>
+<text x="1000" y="145" fill="#E6F7EB" font-size="18" text-anchor="end">No language data yet</text>
+<rect x="40" y="162" width="960" height="9" rx="4" fill="#1B3928"/>
+
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="152" viewBox="0 0 1040 152" role="img">
+<title>Technology stack</title>
+<style>
+text{font-family:'JetBrains Mono',Consolas,'Liberation Mono',monospace}
+@media (prefers-reduced-motion:no-preference){}
+</style>
+<rect x="1" y="1" width="1038" height="150" fill="#030B07" stroke="#1B3928" stroke-width="2" rx="18"/>
+<text x="40" y="54" fill="#39FF88" font-size="26" font-weight="bold">~/stack</text><g>
+    <rect x="289" y="26" width="40" height="40" rx="9" stroke="#1B3928" fill="#091A11"/>
+    <text x="309" y="53" fill="#39FF88" font-size="19" text-anchor="middle" font-weight="bold">TS</text>
+    <text x="343" y="54" fill="#E6F7EB" font-size="23" >TypeScript</text>
+  </g><g>
+    <rect x="538" y="26" width="40" height="40" rx="9" stroke="#1B3928" fill="#091A11"/>
+    <text x="558" y="53" fill="#39FF88" font-size="19" text-anchor="middle" font-weight="bold">✳</text>
+    <text x="592" y="54" fill="#E6F7EB" font-size="23" >React</text>
+  </g><g>
+    <rect x="787" y="26" width="40" height="40" rx="9" stroke="#1B3928" fill="#091A11"/>
+    <text x="807" y="53" fill="#39FF88" font-size="19" text-anchor="middle" font-weight="bold">V</text>
+    <text x="841" y="54" fill="#E6F7EB" font-size="23" >Vite</text>
+  </g><g>
+    <rect x="40" y="90" width="40" height="40" rx="9" stroke="#1B3928" fill="#091A11"/>
+    <text x="60" y="117" fill="#39FF88" font-size="19" text-anchor="middle" font-weight="bold">JS</text>
+    <text x="94" y="118" fill="#E6F7EB" font-size="23" >Node.js</text>
+  </g><g>
+    <rect x="289" y="90" width="40" height="40" rx="9" stroke="#1B3928" fill="#091A11"/>
+    <text x="309" y="117" fill="#39FF88" font-size="19" text-anchor="middle" font-weight="bold">△</text>
+    <text x="343" y="118" fill="#E6F7EB" font-size="23" >Prisma</text>
+  </g><g>
+    <rect x="538" y="90" width="40" height="40" rx="9" stroke="#1B3928" fill="#091A11"/>
+    <text x="558" y="117" fill="#39FF88" font-size="19" text-anchor="middle" font-weight="bold">≡</text>
+    <text x="592" y="118" fill="#E6F7EB" font-size="23" >SQLite</text>
+  </g><g>
+    <rect x="787" y="90" width="40" height="40" rx="9" stroke="#1B3928" fill="#091A11"/>
+    <text x="807" y="117" fill="#39FF88" font-size="19" text-anchor="middle" font-weight="bold">✓</text>
+    <text x="841" y="118" fill="#E6F7EB" font-size="23" >Playwright</text>
+  </g>
+</svg>

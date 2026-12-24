@@ -1,0 +1,124 @@
+name: Cyber profile and Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - name: Refresh public GitHub snapshot
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/sync.mjs
+      - name: Generate profile, banner and contribution animation
+        run: node scripts/generate.mjs
+      - run: npm run check
+      - run: npm run build
+      - name: Validate publication boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s assets/generated/data.json
+          test -s dist/index.html
+          if find README.md assets/generated dist \( -type l -o -name '.env*' -o -name '.git' -o -name '*.pem' -o -name '*.key' -o -name '*.db' \) -print -quit | grep -q .; then
+            echo "::error::Unexpected file in generated output"
+            exit 1
+          fi
+          if grep -rIEq 'github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{30,}|-----BEGIN ([A-Z]+ )*PRIVATE KEY-----' README.md assets/generated dist; then
+            echo "::error::Possible credential in generated output"
+            exit 1
+          fi
+      - name: Stage verified profile files
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: generated-profile
+          path: |
+            README.md
+            assets/generated/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Stage static site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  profile:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated-profile
+          path: ${{ runner.temp }}/generated-profile
+      - name: Publish changes to the generated profile only
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/generated-profile"
+          test -s "$source_dir/README.md"
+          test -s "$source_dir/assets/generated/data.json"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          cp "$source_dir/README.md" README.md
+          mkdir -p assets/generated
+          rsync -a --delete "$source_dir/assets/generated/" assets/generated/
+          git add -A -- README.md assets/generated/
+          if git diff --cached --quiet; then
+            echo "Profile already current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public profile snapshot and graphics'
+          # The default GITHUB_TOKEN prevents recursive push-triggered runs.
+          git push origin HEAD:main
+
+  deploy:
+    needs: [build, profile]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy tested site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify public entry point
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 20 "$PAGE_URL" -o /dev/null

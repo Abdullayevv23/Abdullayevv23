@@ -1,0 +1,32 @@
+{
+  "username": "Abdullayevv23",
+  "name": "",
+  "professionalTitle": "Full-stack web development",
+  "bio": "I build multilingual websites, searchable catalogs and the admin tools behind them.",
+  "location": "",
+  "company": "",
+  "avatarUrl": "",
+  "email": "",
+  "availability": "",
+  "website": "",
+  "telegram": "",
+  "linkedin": "",
+  "resumeUrl": "",
+  "pagesUrl": "https://abdullayevv23.github.io/Abdullayevv23/",
+  "specializations": [
+    "Interface design",
+    "Content management",
+    "API integration"
+  ],
+  "technologies": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Node.js",
+    "Prisma",
+    "SQLite",
+    "Playwright"
+  ],
+  "featuredRepositories": ["Abdullayevv23"],
+  "socialLinks": []
+}

@@ -1,16 +1,27 @@
-## Hi there 👋
+![Profile of Abdullayevv23](assets/generated/banner.svg)
 
-<!--
-**Abdullayevv23/Abdullayevv23** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**[Open portfolio ↗](https://abdullayevv23.github.io/Abdullayevv23/)**  ·  [Repositories](https://github.com/Abdullayevv23?tab=repositories)  ·  [Contact](#contact)
 
-Here are some ideas to get you started:
+I build multilingual websites, searchable catalogs and the admin tools behind them.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+**Focus**  Interface design · Content management · API integration
+
+![Stack · TypeScript · React · Vite · Node.js · Prisma · SQLite · Playwright](assets/generated/stack.svg)
+
+## Featured work
+
+- **[Abdullayevv23](https://github.com/Abdullayevv23/Abdullayevv23)** — Cyber-terminal public GitHub profile and engineering portfolio
+
+## GitHub activity
+
+![Public repos 1, Stars 0, Forks 0, Followers 0, Following 0 · No language data yet](assets/generated/stats.svg)
+
+![3 contributions over 369 days](assets/generated/snake.svg)
+
+## Contact
+
+[GitHub](https://github.com/Abdullayevv23)
+
+---
+
+`~/Abdullayevv23 $`  ·  [Back to top](https://github.com/Abdullayevv23#readme)

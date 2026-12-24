@@ -1,0 +1,28 @@
+{
+  "colors": {
+    "bg": "#030B07",
+    "secondary": "#07140D",
+    "surface": "#091A11",
+    "elevated": "#0D2116",
+    "accent": "#39FF88",
+    "green": "#22C55E",
+    "dim": "#166534",
+    "text": "#E6F7EB",
+    "muted": "#8BB69A",
+    "border": "#1B3928",
+    "error": "#EF4444",
+    "warning": "#F59E0B"
+  },
+  "font": "JetBrains Mono",
+  "bodyFont": "Inter",
+  "radius": 14,
+  "animationIntensity": 0.75,
+  "backgroundEffects": true,
+  "sections": {
+    "activity": true,
+    "stack": true,
+    "languages": true,
+    "repositories": true
+  },
+  "repositories": { "sort": "updated", "featuredFirst": true }
+}
