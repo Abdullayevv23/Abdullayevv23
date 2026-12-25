@@ -1,0 +1,5 @@
+# Selected projects
+
+Edit the array in config/projects.json. Each visible record needs name, description, order and a local JPEG filename in assets/projects. Use a portrait 480 × 544 image with slot set to null, or a shared 1440 × 544 panorama and slots 0, 1, 2. The first three consecutive slots share one continuous scene. Other arrangements use individual views. Incomplete rows are centered. Use visible false to hide entries. Keep private details out of the entire public file.
+
+Use only verified public repository or demo links. Empty values hide the links. GitHub links must match the public snapshot. Approved Pages demos use the profile host. Run npm run generate and npm run check. Commit both generated showcase SVGs alongside the inputs. The generator skips identical writes. The original AI-generated studio artwork is stored as an optimized JPEG. The static SVG is the default, with a ten-second light animation when motion is allowed.

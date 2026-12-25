@@ -21,19 +21,10 @@ Area | Details
   <img width="100%" src="assets/icons/stack.svg" alt="Frontend — HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vite, Tailwind CSS, Bootstrap, GSAP. Backend — Node.js, Express.js, PHP, Laravel, Python, Django, FastAPI. Mobile Development — Flutter, Dart, React Native, Expo. Database — MySQL, SQLite, Redis, Prisma. DevOps and Infrastructure — Git, GitHub, GitHub Actions, Linux, Ubuntu, Nginx, PM2. AI and Development Tools — Claude Code, OpenAI Codex, GitHub Copilot, Cursor, MCP, VS Code. Integrations — Telegram Bot API, Telegram Mini Apps, Click, Payme, Uzum Bank, REST API, WebSocket">
 </picture>
 
-## Selected projects
-
-<table>
-<tr>
-<td valign="top" width="50%"><img width="100%" src="assets/projects/edu-tech.jpg" alt="Illustrative dashboard with course progress and enrollment trends"><br><strong>EDU TECH</strong><br><em>Multi-tenant LMS, CRM and ERP</em><br>Schools manage courses, student records and day-to-day operations in one place.</td>
-<td valign="top" width="50%"><img width="100%" src="assets/projects/con-dor.jpg" alt="Illustrative fashion storefront with an autumn collection"><br><strong>CON-DOR</strong><br><em>Fashion e-commerce</em><br>Shoppers browse seasonal collections and explore individual garments and accessories.</td>
-</tr>
-<tr>
-<td valign="top" colspan="2"><img width="100%" src="assets/projects/nursery.jpg" alt="Illustrative nursery website displaying trees and flowering plants"><br><strong>KO‘CHATCHI</strong><br><em>Plant nursery</em><br>A catalog of trees and flowers built in collaboration with a fellow developer.<br>HTML · CSS · JavaScript</td>
-</tr>
-</table>
-
-<sub>Product illustrations are conceptual mockups.</sub>
+<picture>
+  <source media="(max-width: 999px)" srcset="assets/projects/showcase-mobile.svg">
+  <img width="100%" src="assets/projects/showcase.svg" alt="Selected projects. EDU TECH — Education platform. CON-DOR — Fashion commerce. KO‘CHATCHI — Plant nursery">
+</picture>
 
 ### GitHub at a glance
 

@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 
 const config = new URL("../config/projects.json", import.meta.url);
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -21,38 +21,81 @@ function link(url, label, publicRepos) {
   return '<a href="' + escape(parsed.href) + '">' + label + '</a>';
 }
 
-function card(project, wide, repos) {
-  const { name, category, description, artwork, alt, technologies = [], status, repository, demo } = project;
-  const lines = [];
-  if (artwork) {
-    if (!/^[a-z0-9-]+\.(?:jpg|webp|png)$/.test(artwork))
-      throw Error("Invalid project artwork filename");
-    const path = "assets/projects/" + artwork;
-    if (!statSync(new URL("../" + path, import.meta.url)).isFile())
-      throw Error("Missing project artwork");
-    lines.push('<img width="100%" src="' + path + '" alt="' + escape(alt) + '">');
-  }
-  lines.push("<strong>" + escape(name) + "</strong>", "<em>" + escape(category) + "</em>");
-  if (description) lines.push(escape(description));
-  if (technologies.length) lines.push(technologies.map(escape).join(" · "));
-  if (status) lines.push(escape(status));
-  const links = [link(repository, "Repository", repos), link(demo, "Demo", repos)].filter(Boolean);
-  if (links.length) lines.push(links.join(" · "));
-  return '<td valign="top" ' + (wide ? 'colspan="2"' : 'width="50%"') + '>' + lines.join("<br>") + "</td>";
+import { writeFileSync } from "node:fs";
+import opentype from "opentype.js";
+
+const fonts = new Map();
+function label(value, x, y, size, limit, center=false, secondary=false) {
+  const weight = secondary ? 500 : 700;
+  if (!fonts.has(weight)) fonts.set(weight, opentype.loadSync("node_modules/@fontsource/inter/files/inter-latin-"+weight+"-normal.woff"));
+  const font=fonts.get(weight);
+  const opts={letterSpacing:secondary ? 0 : -0.025};
+  const scale=Math.min(size,limit/font.getAdvanceWidth(value,1,opts));
+  const left=center ? x-font.getAdvanceWidth(value,scale,opts)/2 : x;
+  return `<path fill="${secondary?"#A8B9D2":"#F5F8FF"}" d="${font.getPath(value,left,y,scale,opts).toPathData(2)}"/>`;
 }
 
-export function cards(entries = JSON.parse(readFileSync(config, "utf8")), publicRepos = []) {
-  const visible = entries.filter(p => p.visible === true);
-  if (!visible.length) return "";
-  const rows = [];
-  for (let i = 0; i < visible.length; i++) {
-    const current = visible[i];
-    const next = visible[i + 1];
-    const wide = current.wide || !next || next.wide;
-    let row = card(current, wide, publicRepos);
-    if (!wide) row += "\n" + card(visible[++i], false, publicRepos);
-    rows.push("<tr>\n" + row + "\n</tr>");
+export function scene(items,mobile) {
+  const defs=new Map();
+  items.forEach(p=>{
+    if(!/^[a-z0-9-]+\.jpg$/.test(p.asset)||![null,undefined,0,1,2].includes(p.slot))throw Error("Invalid artwork or slot");
+    if(!defs.has(p.asset)){
+      const path=new URL("../assets/projects/"+p.asset,import.meta.url);
+      const bytes=readFileSync(path);
+      if(bytes.readUInt16BE()!==0xffd8)throw Error("Expected JPEG");
+      defs.set(p.asset,{wide:p.slot!=null,id:"art"+defs.size,src:bytes.toString("base64")});
+    }
+
+  });
+  const w=mobile?720:1440;
+  const h=mobile?120+items.length*330:130+Math.ceil(items.length/3)*730;
+  const full=!mobile && items.length>=3 && items.slice(0,3).every((p,i)=>p.slot===i && p.asset===items[0].asset);
+  let content=label("Selected projects",mobile?32:55,78,mobile?43:48,450);
+  content+=`<path d="M${mobile?430:500} 63H${w-48}" stroke="#253651" stroke-width="2"/>`;
+  for(let i=0;i<items.length;i++){
+    const p=items[i];
+    const row=Math.floor(i/3);
+    const count=Math.min(3,items.length-row*3);
+    const x=(3-count)*240+(i%3)*480;
+    const y=130+row*730;
+    if(full && i===0){
+      content+=`<g transform="translate(0 130)"><use xlink:href="#${defs.get(p.asset).id}" mask="url(#floor)"/>
+      <g class="light"><path d="M32 425 Q-4 414 50 401 M443 390L575 360 M896 375L1058 406 M1306 388 Q1460 420 1303 440" fill="none" stroke="#83D5FF" stroke-width="3" stroke-dasharray="30 800"/>
+      <ellipse cx="730" cy="455" rx="600" ry="60" fill="url(#glow)"/></g>
+      ${[92,237,530,884,1028,1290].map((x,j)=>`<circle class="spark" style="animation-delay:-${j*1.6}s" cx="${x}" cy="${63+j*107%260}" r="2.5" fill="#83D5FF"/>`).join("")}</g>`;
+    } else if(!full||i>=3){
+      const left=mobile?0:x, top=mobile?112+i*330:y;
+      const slot=p.slot??0;
+      content+=`<svg x="${left}" y="${top}" width="${mobile?300:480}" height="${mobile?330:544}" viewBox="${slot*480} 0 480 544" overflow="hidden"><use xlink:href="#${defs.get(p.asset).id}"/><rect x="${slot*480}" width="480" height="544" fill="url(#fade)"/></svg>`;
+    }
+    content+=label(p.name,mobile?320:x+240,mobile?260+i*330:y+594,46,mobile?375:444,!mobile);
+    content+=label(p.description,mobile?320:x+240,mobile?320+i*330:y+652,34,mobile?375:444,!mobile,true);
   }
-  return ["## Selected projects", "", "<table>", ...rows, "</table>", "",
-    "<sub>Product illustrations are conceptual mockups.</sub>"].join("\n");
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+  ${[...defs.values()].map(a=>'<image id="'+a.id+'" width="'+(a.wide?1440:480)+'" height="544" xlink:href="data:image/jpeg;base64,'+a.src+'"/>').join("")}
+  <linearGradient id="shade" x2="0" y2="1"><stop stop-color="black"/><stop offset=".045" stop-color="white"/><stop offset=".84" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+  <mask id="floor"><rect width="1440" height="544" fill="url(#shade)"/></mask>
+  <radialGradient id="glow"><stop stop-color="#298BFF" stop-opacity=".52"/><stop offset="1" stop-color="#0066FF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fade" r=".66"><stop offset=".55" stop-color="#030A17" stop-opacity="0"/><stop offset="1" stop-color="#030A17"/></radialGradient>
+  <clipPath id="frame"><rect width="${w}" height="${h}" rx="25"/></clipPath></defs>
+  <style>@media(prefers-reduced-motion:no-preference){.light{animation:orbit 10s linear infinite}.spark{animation:pulse 10s ease-in-out infinite}}@keyframes orbit{0%,100%{opacity:.08}50%{opacity:.85}to{stroke-dashoffset:-830}}@keyframes pulse{0%,100%{opacity:.1}50%{opacity:1;transform:translateY(-15px)}}</style>
+  <g clip-path="url(#frame)"><rect width="${w}" height="${h}" fill="#030A17"/>${content}</g></svg>`;
+}
+
+export function cards(entries, publicRepos = []) {
+  const publish=entries===undefined;
+  const items=(entries??JSON.parse(readFileSync(config,"utf8"))).filter(p=>p.visible===true).sort((a,b)=>a.order-b.order);
+  if(!items.length)return "";
+  const links=items.map(p=>link(p.repository||p.demo,escape(p.name)+" ↗",publicRepos)).filter(Boolean);
+  const alt=items.map(p=>escape(p.name)+" — "+escape(p.description)).join(". ");
+  for(const mobile of [false,true]){
+    const path="assets/projects/showcase"+(mobile?"-mobile":"")+".svg";
+    const svg=scene(items,mobile);
+    if(publish && (!existsSync(path)||readFileSync(path,"utf8").trimEnd()!==svg))writeFileSync(path,svg);
+  }
+  return `<picture>
+  <source media="(max-width: 999px)" srcset="assets/projects/showcase-mobile.svg">
+  <img width="100%" src="assets/projects/showcase.svg" alt="Selected projects. ${alt}">
+</picture>`+(links.length?"\n\n"+links.join("　·　"):"");
 }
