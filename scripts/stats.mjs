@@ -39,7 +39,7 @@ function asset(name, w, h, body, alt) {
 function picture(name, alt, render) {
   const desktop = render(name, 960);
   const mobile = render(name + "-compact", 480);
-  return `<picture>\n  <source media="(max-width: 640px)" srcset="${mobile}">\n  <img width="100%" src="${desktop}" alt="${escape(alt)}">\n</picture>`;
+  return `<picture>\n  <source media="(max-width: 999px)" srcset="${mobile}">\n  <img width="100%" src="${desktop}" alt="${escape(alt)}">\n</picture>`;
 }
 
 function metrics(cards) {

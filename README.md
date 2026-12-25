@@ -1,4 +1,5 @@
 <picture>
+  <source media="(max-width: 999px)" srcset="assets/generated/glass-mobile.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/glass-static.svg">
   <img width="100%" src="assets/generated/glass.svg" alt="Nurullo Abdullayev — Full-Stack Web &amp; Mobile Developer">
 </picture>
@@ -37,17 +38,17 @@ Area | Details
 ### GitHub at a glance
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/generated/stats-overview-compact.svg">
+  <source media="(max-width: 999px)" srcset="assets/generated/stats-overview-compact.svg">
   <img width="100%" src="assets/generated/stats-overview.svg" alt="REPOSITORIES 1 (Public · owned), REPO COMMITS 0 (Default · all authors), CONTRIBUTIONS 6 (Last 365 days), PROJECT GROUPS 3 (Distinct projects), SITES RESPONDING 1 / 1 (HTTP 2xx), LANGUAGES 0 (No selected code), ACTIVE DAYS 2 (Last 90 days), LONGEST STREAK 2 (Current · 2 days)">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/generated/stats-breakdown-compact.svg">
+  <source media="(max-width: 999px)" srcset="assets/generated/stats-breakdown-compact.svg">
   <img width="100%" src="assets/generated/stats-breakdown.svg" alt="Languages — No selected data. Focus areas — CRM &amp; ERP 1, E-commerce 1, Education &amp; LMS 1, Web development 1">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/generated/stats-activity-compact.svg">
+  <source media="(max-width: 999px)" srcset="assets/generated/stats-activity-compact.svg">
   <img width="100%" src="assets/generated/stats-activity.svg" alt="6 contributions over 90 days. Peak 2026-12-24 · 5.">
 </picture>
 

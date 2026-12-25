@@ -62,9 +62,20 @@ ${type(p.subtitle,500,29,64,343,630,'#c9dfff')}
 <path d="M800 319L919 30H1007L1124 316" fill="none" stroke="white" stroke-width="2" opacity=".5" stroke-dasharray="18 790"><animate attributeName="stroke-dashoffset" from="0" to="-808" dur="9s" repeatCount="indefinite"/></path>
 </g></svg>`
   writeFileSync('assets/generated/glass.svg',svg)
+  const compact=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="890" viewBox="0 0 720 445">
+  <defs><clipPath id="panel"><rect width="720" height="445" rx="20"/></clipPath></defs>
+  <g clip-path="url(#panel)"><rect width="720" height="445" fill="#010312"/>
+  <image x="-270" y="18" width="1020" height="340" xlink:href="data:image/jpeg;base64,${art}"/>
+  ${type(p.label.toUpperCase(),600,24,32,65,360,c.accent,.08)}
+  ${type(first,700,77,28,175,356,c.primary,-.05)}
+  ${type(rest.join(' '),700,77,28,251,356,c.primary,-.05)}
+  ${type(p.subtitle,500,35,32,399,655,'#c9dfff')}
+  </g></svg>`
+  writeFileSync('assets/generated/glass-mobile.svg',compact)
   writeFileSync('assets/generated/glass-static.svg',svg.replace(/<animate [^>]*\/>/g,''))
   const alt=(p.name+' — '+p.subtitle).replaceAll('&','&amp;').replaceAll('"','&quot;')
   return `<picture>
+  <source media="(max-width: 999px)" srcset="assets/generated/glass-mobile.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/glass-static.svg">
   <img width="100%" src="assets/generated/glass.svg" alt="${alt}">
 </picture>`
