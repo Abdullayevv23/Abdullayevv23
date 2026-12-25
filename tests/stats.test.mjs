@@ -56,8 +56,9 @@ test("sync counts public branch history, reuses conditional results and avoids b
     wait:async()=>{}, warn:()=>{},
     fetcher:async(url,init)=>{
       assert.notEqual(init.headers?.Authorization,"Bearer unused-private");
-      if (url.endsWith("/users/"+username)) return Response.json({login:username,public_repos:2,followers:0,following:0});
-      if (url.includes("/repos?")) return Response.json([username,"project"].map(name=>({
+      if (url.endsWith("/users/"+username)) return Response.json({login:username,public_repos:3,followers:0,following:0});
+      if (url.includes("/repos?")) return Response.json([username,"project","fork"].map(name=>({
+        fork:name==="fork",
         owner:{login:username},private:false,visibility:"public",name,stargazers_count:1,forks_count:0,
         updated_at:name===username ? "2025-05-0"+generation+"T00:00:00Z":"2025-05-01T00:00:00Z"
       })));
@@ -77,6 +78,10 @@ test("sync counts public branch history, reuses conditional results and avoids b
   };
   generation++;
   const result=await sync(username,options);
+  assert.equal(result.repos.length,3);
+  assert.equal(result.repos.filter(repo=>repo.isFork).length,1);
+  assert.equal(result.stars,3);
+  assert.equal(result.analytics.privateOwned,undefined);
   assert.equal(result.analytics.repositories.length,1);
   assert.equal(result.analytics.repositories[0].commits,70);
   assert.deepEqual(result.analytics.repositories[0].languages,{HTML:20,PHP:40});

@@ -39,8 +39,10 @@ Area | Details
 
 <picture>
   <source media="(max-width: 999px)" srcset="assets/generated/stats-overview-compact.svg">
-  <img width="100%" src="assets/generated/stats-overview.svg" alt="REPOSITORIES 1 (Public · owned), REPO COMMITS 0 (Default · all authors), CONTRIBUTIONS 7 (Last 365 days), PROJECT GROUPS 3 (Distinct projects), SITES RESPONDING 1 / 1 (HTTP 2xx), LANGUAGES 0 (No selected code), ACTIVE DAYS 2 (Last 90 days), LONGEST STREAK 2 (Current · 2 days)">
+  <img width="100%" src="assets/generated/stats-overview.svg" alt="PUBLIC REPOS 1 (Private excluded), REPO COMMITS 0 (Default · all authors), CONTRIBUTIONS 7 (Last 365 days), PROJECT GROUPS 3 (Distinct projects), SITES RESPONDING 1 / 1 (HTTP 2xx), LANGUAGES 0 (No selected code), ACTIVE DAYS 2 (Last 90 days), LONGEST STREAK 2 (Current · 2 days)">
 </picture>
+
+**Public repositories** · Originals 1 · Forks 0 · Stars 0 · No public projects outside this profile
 
 <picture>
   <source media="(max-width: 999px)" srcset="assets/generated/stats-breakdown-compact.svg">
@@ -54,4 +56,4 @@ Area | Details
 
 <img width="100%" src="assets/generated/stats-calendar.svg" alt="Public contribution calendar · 2025-12-26 to 2026-12-25">
 
-Public data · Profile excluded from code metrics · Snapshot 2026-12-25 13:44 UTC
+Public data · Profile excluded from code metrics · Snapshot 2026-12-25 13:48 UTC

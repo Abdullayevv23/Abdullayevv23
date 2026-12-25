@@ -226,6 +226,7 @@ export async function sync(
         )
           continue;
         const repo = repository(item, username);
+        repo.isFork = item.fork === true;
         if (eligible(item)) selected.set(repo.name.toLowerCase(), { name: repo.name, fork: Boolean(item.fork) });
         seen.set(repo.name.toLowerCase(), repo);
       }

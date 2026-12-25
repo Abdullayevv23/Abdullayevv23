@@ -14,7 +14,8 @@
       "forks": 0,
       "updatedAt": "2026-12-25T13:44:09Z",
       "url": "https://github.com/Abdullayevv23/Abdullayevv23",
-      "homepage": "https://abdullayevv23.github.io/Abdullayevv23/"
+      "homepage": "https://abdullayevv23.github.io/Abdullayevv23/",
+      "isFork": false
     }
   ],
   "contributions": [
@@ -1505,6 +1506,6 @@
       "up": 1,
       "checked": 1
     },
-    "refreshedAt": "2026-12-25T13:44:22.781Z"
+    "refreshedAt": "2026-12-25T13:48:15.529Z"
   }
 }

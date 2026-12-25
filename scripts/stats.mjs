@@ -166,11 +166,14 @@ export function stats(snapshot) {
   const summary = days.length === settings.activityDays ? activity(days) : null;
   const owned = settings.includePrivate && settings.publishPrivateAggregates ? data?.privateOwned : null;
   const total = snapshot.repos.length + (owned ?? 0);
+  const forks = snapshot.repos.filter(repo => repo.isFork).length;
+  const latest = snapshot.repos.filter(repo => repo.name !== snapshot.username)
+    .map(repo => repo.updatedAt).sort().at(-1);
   const stamp = data?.refreshedAt?.slice(0,16).replace("T"," ");
   return [
     "### GitHub at a glance",
     metrics([
-      ["REPOSITORIES",fmt(total),owned == null ? "Public · owned" : snapshot.repos.length+" public · "+owned+" private"],
+      [owned == null ? "PUBLIC REPOS" : "OWNED REPOS",fmt(total),owned == null ? "Private excluded" : snapshot.repos.length+" public · "+owned+" private"],
       ["REPO COMMITS",fmt(data && selected.reduce((n,r)=>n+(r.commits??0),0)),"Default · all authors"],
       ["CONTRIBUTIONS",fmt(year.length===365 ? activity(year).total : null),"Last 365 days"],
       ["PROJECT GROUPS",fmt(focus.size),"Distinct projects"],
@@ -179,6 +182,8 @@ export function stats(snapshot) {
       ["ACTIVE DAYS",fmt(summary?.active),"Last "+settings.activityDays+" days"],
       ["LONGEST STREAK",fmt(summary?.longest),"Current · "+fmt(summary?.current)+" days"]
     ]),
+    "**Public repositories** · Originals "+fmt(snapshot.repos.length-forks)+" · Forks "+fmt(forks)+" · Stars "+fmt(snapshot.stars)+
+      (latest ? " · Last project update "+latest.slice(0,10) : " · No public projects outside this profile"),
     breakdown(distribution(selected,settings.languageMinimumPercent),focus,Boolean(data)),
     summary && bars(days,summary),
     year.length===365 && settings.showContributionSnake && calendar(year),
