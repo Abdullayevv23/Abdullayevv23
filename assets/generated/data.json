@@ -1498,5 +1498,13 @@
       "date": "2026-12-25",
       "count": 0
     }
-  ]
+  ],
+  "analytics": {
+    "repositories": [],
+    "sites": {
+      "up": 1,
+      "checked": 1
+    },
+    "refreshedAt": "2026-12-25T13:38:38.616Z"
+  }
 }

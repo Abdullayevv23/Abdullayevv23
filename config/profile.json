@@ -1,9 +1,9 @@
 {
   "username": "Abdullayevv23",
-  "name": "",
-  "professionalTitle": "Full-stack web development",
-  "bio": "I build multilingual websites, searchable catalogs and the admin tools behind them.",
-  "location": "",
+  "name": "Nurullo Abdullayev",
+  "professionalTitle": "Full-Stack Software Engineer",
+  "bio": "I build web and mobile applications for education, commerce and business operations. I focus on how people use these tools, from enrolling a student to processing an order.",
+  "location": "Tashkent, Uzbekistan",
   "company": "",
   "avatarUrl": "",
   "email": "",
@@ -14,9 +14,11 @@
   "resumeUrl": "",
   "pagesUrl": "https://abdullayevv23.github.io/Abdullayevv23/",
   "specializations": [
-    "Interface design",
-    "Content management",
-    "API integration"
+    "CRM",
+    "ERP",
+    "LMS",
+    "E-commerce",
+    "Business automation"
   ],
   "technologies": [
     "TypeScript",
@@ -27,6 +29,25 @@
     "SQLite",
     "Playwright"
   ],
-  "featuredRepositories": ["Abdullayevv23"],
-  "socialLinks": []
+  "featuredRepositories": [
+    "Abdullayevv23"
+  ],
+  "socialLinks": [],
+  "subtitle": "Full-Stack Web & Mobile Developer",
+  "label": "Software Engineer",
+  "founder": "",
+  "position": "",
+  "workplace": "",
+  "currentProjects": [
+    "EDU TECH",
+    "CON-DOR",
+    "Business management systems"
+  ],
+  "currentlyLearning": [],
+  "interests": [
+    "Motorcycles",
+    "Technology",
+    "Software engineering"
+  ],
+  "goals": ""
 }

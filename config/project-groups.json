@@ -1,0 +1,12 @@
+{
+  "aliases": { "KO‘CHATCHI": "Kochatchi" },
+  "focus": {
+    "EDU TECH": ["Education & LMS", "CRM & ERP"],
+    "CON-DOR": ["E-commerce"],
+    "Kochatchi": ["Web development"],
+    "Oson Savdo": ["E-commerce"],
+    "Avalon": ["Business automation"],
+    "Maftun Turizm": ["Web development"],
+    "My-Web": ["Web development"]
+  }
+}

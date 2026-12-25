@@ -24,5 +24,15 @@
     "languages": true,
     "repositories": true
   },
-  "repositories": { "sort": "updated", "featuredFirst": true }
+  "repositories": {
+    "sort": "updated",
+    "featuredFirst": true
+  },
+  "glass": {
+    "background": "#071326",
+    "primary": "#F5F8FF",
+    "secondary": "#A7B5CC",
+    "accent": "#89D4FF",
+    "violet": "#9675FF"
+  }
 }

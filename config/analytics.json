@@ -1,0 +1,16 @@
+{
+  "refreshMinutes": 15,
+  "includePrivate": false,
+  "publishPrivateAggregates": false,
+  "excludeForks": true,
+  "excludeArchived": true,
+  "activityDays": 90,
+  "showLanguageChart": true,
+  "showFocusAreas": true,
+  "showContributionSnake": true,
+  "show3DCalendar": false,
+  "weeklyTotals": false,
+  "excludeRepositories": ["Abdullayevv23"],
+  "publicSites": ["https://abdullayevv23.github.io/Abdullayevv23/"],
+  "languageMinimumPercent": 1
+}

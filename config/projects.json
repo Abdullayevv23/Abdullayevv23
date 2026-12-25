@@ -1,0 +1,43 @@
+[
+  {
+    "name": "EDU TECH",
+    "category": "Multi-tenant LMS, CRM and ERP",
+    "description": "Schools manage courses, student records and day-to-day operations in one place.",
+    "artwork": "edu-tech.jpg",
+    "alt": "Illustrative dashboard with course progress and enrollment trends",
+    "technologies": [],
+    "visible": true,
+    "repository": "",
+    "demo": "",
+    "status": ""
+  },
+  {
+    "name": "CON-DOR",
+    "category": "Fashion e-commerce",
+    "description": "Shoppers browse seasonal collections and explore individual garments and accessories.",
+    "artwork": "con-dor.jpg",
+    "alt": "Illustrative fashion storefront with an autumn collection",
+    "technologies": [],
+    "visible": true,
+    "repository": "",
+    "demo": "",
+    "status": ""
+  },
+  {
+    "name": "KO‘CHATCHI",
+    "category": "Plant nursery",
+    "description": "A catalog of trees and flowers built in collaboration with a fellow developer.",
+    "artwork": "nursery.jpg",
+    "alt": "Illustrative nursery website displaying trees and flowering plants",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "visible": true,
+    "wide": true,
+    "repository": "",
+    "demo": "",
+    "status": ""
+  },
+  { "name": "Oson Savdo", "category": "Marketplace and e-commerce", "visible": false },
+  { "name": "Avalon", "category": "Warehouse and production management", "visible": false },
+  { "name": "Maftun Turizm", "category": "Travel platform and CMS", "visible": false },
+  { "name": "My-Web", "category": "Web development agency", "visible": false }
+]

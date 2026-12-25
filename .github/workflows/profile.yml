@@ -1,4 +1,4 @@
-name: Cyber profile and Pages
+name: Glass profile and Pages
 
 on:
   pull_request:
@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -34,8 +34,9 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_PRIVATE_TOKEN: ${{ secrets.PROFILE_PRIVATE_TOKEN }}
         run: node scripts/sync.mjs
-      - name: Generate profile, banner and contribution animation
+      - name: Generate native profile and activity charts
         run: node scripts/generate.mjs
       - run: npm run check
       - run: npm run build
@@ -46,11 +47,11 @@ jobs:
           test -s README.md
           test -s assets/generated/data.json
           test -s dist/index.html
-          if find README.md assets/generated dist \( -type l -o -name '.env*' -o -name '.git' -o -name '*.pem' -o -name '*.key' -o -name '*.db' \) -print -quit | grep -q .; then
+          if find README.md assets dist \( -type l -o -name '.env*' -o -name '.git' -o -name '*.pem' -o -name '*.key' -o -name '*.db' \) -print -quit | grep -q .; then
             echo "::error::Unexpected file in generated output"
             exit 1
           fi
-          if grep -rIEq 'github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{30,}|-----BEGIN ([A-Z]+ )*PRIVATE KEY-----' README.md assets/generated dist; then
+          if grep -rIEq 'github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{30,}|-----BEGIN ([A-Z]+ )*PRIVATE KEY-----' README.md assets dist; then
             echo "::error::Possible credential in generated output"
             exit 1
           fi
@@ -62,6 +63,8 @@ jobs:
           path: |
             README.md
             assets/generated/
+            assets/icons/*.svg
+            assets/projects/*.svg
           retention-days: 1
           if-no-files-found: error
       - name: Stage static site
@@ -93,7 +96,12 @@ jobs:
           cp "$source_dir/README.md" README.md
           mkdir -p assets/generated
           rsync -a --delete "$source_dir/assets/generated/" assets/generated/
-          git add -A -- README.md assets/generated/
+          for dir in icons projects; do
+            if [[ -d "$source_dir/assets/$dir" ]]; then
+              rsync -a --include='*.svg' --exclude='*' "$source_dir/assets/$dir/" "assets/$dir/"
+            fi
+          done
+          git add -A -- README.md assets/generated/ assets/icons/ assets/projects/
           if git diff --cached --quiet; then
             echo "Profile already current."
             exit 0

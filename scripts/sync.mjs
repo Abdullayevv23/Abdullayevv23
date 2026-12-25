@@ -1,6 +1,7 @@
 import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { settings, eligible, siteCount, activity } from "./stats-data.mjs";
 
 const endpoint = "https://api.github.com";
 const calendarQuery = `query PublicCalendar($login: String!) {
@@ -124,7 +125,7 @@ async function publicCalendar(username, fetcher) {
 }
 
 // Only call fixed GitHub endpoints. Never follow a redirect carrying authorization.
-async function request(path, options, body) {
+async function request(path, options, body, cache) {
   const { token, fetcher, wait } = options;
   const headers = {
     Accept: "application/vnd.github+json",
@@ -132,6 +133,7 @@ async function request(path, options, body) {
   };
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body) headers["Content-Type"] = "application/json";
+  if (cache?.etag) headers["If-None-Match"] = cache.etag;
   for (let attempt = 0; attempt < 3; attempt++) {
     const response = await fetcher(endpoint + path, {
       headers,
@@ -140,11 +142,31 @@ async function request(path, options, body) {
       method: body ? "POST" : "GET",
       body: body && JSON.stringify(body),
     }).catch(() => null);
-    if (response?.ok) return response.json();
-    if (response?.status === 401 && token && !body) {
-      return request(path, { ...options, token: "" });
+    if (response?.status === 304 && cache?.etag) return cache;
+    if (response?.ok) {
+      const result = await response.json();
+      if (!cache) return result;
+      const etag = response.headers.get("etag");
+      if (Array.isArray(result)) {
+        const link = response.headers.get("link");
+        const last = link?.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
+        requireValid(!link || last);
+        return { etag, value: count(last ? Number(last[1]) : result.length) };
+      }
+      const entries = Object.entries(result);
+      for (const [name, bytes] of entries) {
+        requireValid(name.length <= 100);
+        count(bytes);
+      }
+      return { etag, value: Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b, "en"))) };
     }
-    if (response && response.status < 500 && response.status !== 429) break;
+    if (response?.status === 409 && path.includes("/commits?"))
+      return { etag: null, value: 0 };
+    if (response?.status === 401 && token && !body) {
+      return request(path, { ...options, token: "" }, body, cache);
+    }
+    if (response && response.status < 500 && response.status !== 429 &&
+        !(response.status === 403 && response.headers.get("retry-after"))) break;
     const retry = Number(response?.headers.get("retry-after") || 0);
     if (attempt === 2 || !Number.isFinite(retry) || retry > 5) break;
     await wait(Math.max(retry * 1000, 400 * 2 ** attempt));
@@ -160,6 +182,8 @@ export async function sync(
     fetcher = fetch,
     wait = sleep,
     warn = console.warn,
+    analytics = false,
+    privateToken,
   } = {},
 ) {
   requireValid(
@@ -182,6 +206,7 @@ export async function sync(
   }
 
   let data;
+  const selected = new Map();
   try {
     const path = "/users/" + username;
     const user = await request(path, options);
@@ -201,6 +226,7 @@ export async function sync(
         )
           continue;
         const repo = repository(item, username);
+        if (eligible(item)) selected.set(repo.name.toLowerCase(), { name: repo.name, fork: Boolean(item.fork) });
         seen.set(repo.name.toLowerCase(), repo);
       }
       if (list.length < 100) break;
@@ -243,8 +269,48 @@ export async function sync(
   if (!calendarAvailable) {
     try {
       data.contributions = await publicCalendar(username, fetcher);
+      calendarAvailable = true;
     } catch {
       warn("Calendar unavailable. Retaining previous activity if present.");
+    }
+  }
+  if (analytics) {
+    try {
+      requireValid(calendarAvailable && data.contributions.length >= 365);
+      activity(data.contributions);
+      const repositories = [];
+      for (const item of selected.values()) {
+        const base = "/repos/" + username + "/" + item.name;
+        const old = cached?.analytics?.repositories.find(r => r.name === item.name);
+        const langs = await request(base + "/languages", options, null,
+          { etag: old?.languagesTag, value: old?.languages });
+        const history = item.fork ? { value: null, etag: null } :
+          await request(base + "/commits?per_page=1", options, null,
+            { etag: old?.commitsTag, value: old?.commits });
+        repositories.push({ name: item.name, commits: history.value, commitsTag: history.etag,
+          languages: langs.value, languagesTag: langs.etag });
+      }
+      data.analytics = { repositories, sites: await siteCount(settings.publicSites, fetcher) };
+      if (settings.includePrivate && settings.publishPrivateAggregates && privateToken) {
+        const account = await request("/user", { ...options, token: privateToken });
+        requireValid(account.login === username);
+        data.analytics.privateOwned = count(account.owned_private_repos);
+      }
+      const self = data.repos.find(r => r.name === username);
+      const updatedAt = self?.updatedAt;
+      const prior = cached?.repos.find(r => r.name === username);
+      // A bot publishing this snapshot also updates the profile repository timestamp.
+      if (self && prior) self.updatedAt = prior.updatedAt;
+      if (cached?.analytics?.refreshedAt) {
+        data.analytics.refreshedAt = cached.analytics.refreshedAt;
+        if (JSON.stringify(data) === JSON.stringify(cached)) return cached;
+      }
+      if (self && prior) self.updatedAt = updatedAt;
+      data.analytics.refreshedAt = new Date().toISOString();
+    } catch {
+      if (!cached) throw new Error("Analytics unavailable and no snapshot exists");
+      warn("Incomplete analytics. Retaining the previous snapshot.");
+      return cached;
     }
   }
   const json = JSON.stringify(data, null, 2) + "\n";
@@ -261,7 +327,10 @@ if (import.meta.main) {
   const { username } = JSON.parse(
     await readFile("config/profile.json", "utf8"),
   );
-  const result = await sync(username);
+  const result = await sync(username, {
+    analytics: true, privateToken: process.env.PROFILE_PRIVATE_TOKEN,
+    token: process.env.GITHUB_ACTIONS === "true" ? process.env.GITHUB_TOKEN : "",
+  });
   console.log(
     `Snapshot: ${result.repos.length} public repositories, ${result.contributions.length} calendar days`,
   );

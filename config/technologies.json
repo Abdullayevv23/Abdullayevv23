@@ -1,0 +1,241 @@
+{
+  "Frontend": [
+    {
+      "name": "HTML5",
+      "icon": "html5",
+      "enabled": true
+    },
+    {
+      "name": "CSS3",
+      "icon": "css3",
+      "enabled": true
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript",
+      "enabled": true
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript",
+      "enabled": true
+    },
+    {
+      "name": "React",
+      "icon": "react",
+      "enabled": true
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs",
+      "enabled": true
+    },
+    {
+      "name": "Vite",
+      "icon": "vite",
+      "enabled": true
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss",
+      "enabled": true
+    },
+    {
+      "name": "Bootstrap",
+      "icon": "bootstrap",
+      "enabled": true
+    },
+    {
+      "name": "GSAP",
+      "icon": "gsap",
+      "enabled": true
+    }
+  ],
+  "Backend": [
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs",
+      "enabled": true
+    },
+    {
+      "name": "Express.js",
+      "icon": "express",
+      "enabled": true
+    },
+    {
+      "name": "PHP",
+      "icon": "php",
+      "enabled": true
+    },
+    {
+      "name": "Laravel",
+      "icon": "laravel",
+      "enabled": true
+    },
+    {
+      "name": "Python",
+      "icon": "python",
+      "enabled": true
+    },
+    {
+      "name": "Django",
+      "icon": "django",
+      "enabled": true
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi",
+      "enabled": true
+    }
+  ],
+  "Mobile Development": [
+    {
+      "name": "Flutter",
+      "icon": "flutter",
+      "enabled": true
+    },
+    {
+      "name": "Dart",
+      "icon": "dart",
+      "enabled": true
+    },
+    {
+      "name": "React Native",
+      "icon": "react",
+      "enabled": true
+    },
+    {
+      "name": "Expo",
+      "icon": "expo",
+      "enabled": true
+    }
+  ],
+  "Database": [
+    {
+      "name": "MySQL",
+      "icon": "mysql",
+      "enabled": true
+    },
+    {
+      "name": "SQLite",
+      "icon": "sqlite",
+      "enabled": true
+    },
+    {
+      "name": "Redis",
+      "icon": "redis",
+      "enabled": true
+    },
+    {
+      "name": "Prisma",
+      "icon": "prisma",
+      "enabled": true
+    }
+  ],
+  "DevOps and Infrastructure": [
+    {
+      "name": "Git",
+      "icon": "git",
+      "enabled": true
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "enabled": true
+    },
+    {
+      "name": "GitHub Actions",
+      "icon": "githubactions",
+      "enabled": true
+    },
+    {
+      "name": "Linux",
+      "icon": "linux",
+      "enabled": true
+    },
+    {
+      "name": "Ubuntu",
+      "icon": "ubuntu",
+      "enabled": true
+    },
+    {
+      "name": "Nginx",
+      "icon": "nginx",
+      "enabled": true
+    },
+    {
+      "name": "PM2",
+      "icon": "pm2",
+      "enabled": true
+    }
+  ],
+  "AI and Development Tools": [
+    {
+      "name": "Claude Code",
+      "icon": "claudecode",
+      "enabled": true
+    },
+    {
+      "name": "OpenAI Codex",
+      "icon": "openai",
+      "enabled": true
+    },
+    {
+      "name": "GitHub Copilot",
+      "icon": "githubcopilot",
+      "enabled": true
+    },
+    {
+      "name": "Cursor",
+      "icon": "cursor",
+      "enabled": true
+    },
+    {
+      "name": "MCP",
+      "icon": "modelcontextprotocol",
+      "enabled": true
+    },
+    {
+      "name": "VS Code",
+      "icon": "visualstudiocode",
+      "enabled": true
+    }
+  ],
+  "Integrations": [
+    {
+      "name": "Telegram Bot API",
+      "icon": "telegram",
+      "enabled": true
+    },
+    {
+      "name": "Telegram Mini Apps",
+      "icon": "telegram",
+      "enabled": true
+    },
+    {
+      "name": "Click",
+      "icon": "card",
+      "enabled": true
+    },
+    {
+      "name": "Payme",
+      "icon": "wallet",
+      "enabled": true
+    },
+    {
+      "name": "Uzum Bank",
+      "icon": "bank",
+      "enabled": true
+    },
+    {
+      "name": "REST API",
+      "icon": "rest",
+      "enabled": true
+    },
+    {
+      "name": "WebSocket",
+      "icon": "socket",
+      "enabled": true
+    }
+  ]
+}
