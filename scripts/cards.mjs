@@ -23,6 +23,7 @@ function link(url, label, publicRepos) {
 
 import { writeFileSync } from "node:fs";
 import opentype from "opentype.js";
+import { createHash } from "node:crypto";
 
 const fonts = new Map();
 function label(value, x, y, size, limit, center=false, secondary=false) {
@@ -67,6 +68,10 @@ export function scene(items,mobile) {
       const left=mobile?0:x, top=mobile?112+i*330:y;
       const slot=p.slot??0;
       content+=`<svg x="${left}" y="${top}" width="${mobile?300:480}" height="${mobile?330:544}" viewBox="${slot*480} 0 480 544" overflow="hidden"><use xlink:href="#${defs.get(p.asset).id}"/><rect x="${slot*480}" width="480" height="544" fill="url(#fade)"/></svg>`;
+      if(!mobile && i%3===count-1){
+        const trail="M20 445 C330 560 475 403 720 458 S1090 515 1420 445";
+        content+=`<g transform="translate(0 ${y})"><ellipse cx="720" cy="468" rx="705" ry="56" fill="url(#glow)" opacity=".48"/><path d="${trail}" stroke="#298BFF" stroke-width="8" opacity=".24" fill="none"/><path d="${trail}" stroke="#83D5FF" stroke-width="2" fill="none"/><path class="light" d="${trail}" stroke="white" stroke-width="4" stroke-dasharray="52 778" fill="none"/></g>`;
+      }
     }
     content+=label(p.name,mobile?320:x+240,mobile?260+i*330:y+594,46,mobile?375:444,!mobile);
     content+=label(p.description,mobile?320:x+240,mobile?320+i*330:y+652,34,mobile?375:444,!mobile,true);
@@ -83,16 +88,22 @@ export function scene(items,mobile) {
   <g clip-path="url(#frame)"><rect width="${w}" height="${h}" fill="#030A17"/>${content}</g></svg>`;
 }
 
-export function cards(entries, publicRepos = []) {
-  const publish=entries===undefined;
+export function cards(entries, publicRepos = [], publish=entries===undefined) {
   const items=(entries??JSON.parse(readFileSync(config,"utf8"))).filter(p=>p.visible===true).sort((a,b)=>a.order-b.order);
   if(!items.length)return "";
   const links=items.map(p=>link(p.repository||p.demo,escape(p.name)+" ↗",publicRepos)).filter(Boolean);
   const alt=items.map(p=>escape(p.name)+" — "+escape(p.description)).join(". ");
+  const hash=createHash("sha256").update(readFileSync(new URL(import.meta.url))).update(JSON.stringify(items));
+  for(const asset of new Set(items.map(p=>p.asset))){
+    if(!/^[a-z0-9-]+\.jpg$/.test(asset))throw Error("Invalid artwork");
+    hash.update(readFileSync(new URL("../assets/projects/"+asset,import.meta.url)));
+  }
+  const signature="<!-- scene "+hash.digest("hex")+" -->";
   for(const mobile of [false,true]){
     const path="assets/projects/showcase"+(mobile?"-mobile":"")+".svg";
+    if(publish && existsSync(path) && readFileSync(path,"utf8").trimEnd().endsWith(signature))continue;
     const svg=scene(items,mobile);
-    if(publish && (!existsSync(path)||readFileSync(path,"utf8").trimEnd()!==svg))writeFileSync(path,svg);
+    if(publish)writeFileSync(path,svg+signature);
   }
   return `<picture>
   <source media="(max-width: 999px)" srcset="assets/projects/showcase-mobile.svg">

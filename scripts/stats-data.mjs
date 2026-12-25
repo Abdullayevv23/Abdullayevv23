@@ -73,10 +73,12 @@ export function groups(projects, repos, mapping = rules) {
   const unique = new Map();
   for (const item of [...projects.filter(p => p.visible !== false), ...repos]) {
     const name = Object.hasOwn(mapping.aliases, item.name) ? mapping.aliases[item.name] : item.name;
-    const key = name.toLowerCase();
+    const key = (item.source||item.repository?.split("/").pop()||name).toLowerCase().replace(/[-_. ’‘']/g,"");
     const labels = unique.get(key) ?? new Set();
     const configured = Object.hasOwn(mapping.focus, name) ? mapping.focus[name] : [];
     for (const label of configured) labels.add(label);
+    if(!labels.size && item.category && item.category!=="cube")
+      labels.add(item.category==="ai"?"AI":item.category[0].toUpperCase()+item.category.slice(1));
     unique.set(key, labels);
   }
   const focus = new Map();

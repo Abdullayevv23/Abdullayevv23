@@ -51,7 +51,7 @@ test("sync counts public branch history, reuses conditional results and avoids b
   const contributionDays=Array.from({length:365},(_,i)=>({
     date:new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10), contributionCount:Number(i===20)
   }));
-  let checks=0, generation=0;
+  let checks=0, generation=0, readmes=0;
   const options={ output, token:"fixture", privateToken:"unused-private", analytics:true,
     wait:async()=>{}, warn:()=>{},
     fetcher:async(url,init)=>{
@@ -66,6 +66,10 @@ test("sync counts public branch history, reuses conditional results and avoids b
         contributionCalendar:{totalContributions:1,weeks:[{contributionDays}]}
       }}}});
       if(init.method==="HEAD") return new Response(null,{status:200});
+      if(url.endsWith("/readme")){
+        readmes++;
+        return Response.json({encoding:"base64",content:Buffer.from("Online marketplace never-publish").toString("base64")});
+      }
       if(generation===3) throw new Error("network unavailable");
       if(init.headers["If-None-Match"]==="version") { checks++; return new Response(null,{status:304}); }
       const headers={ETag:"version"};
@@ -83,6 +87,7 @@ test("sync counts public branch history, reuses conditional results and avoids b
   assert.equal(result.stars,3);
   assert.equal(result.analytics.privateOwned,undefined);
   assert.equal(result.analytics.repositories.length,1);
+  assert.equal(result.analytics.repositories[0].category,"commerce");
   assert.equal(result.analytics.repositories[0].commits,70);
   assert.deepEqual(result.analytics.repositories[0].languages,{HTML:20,PHP:40});
   const original=await readFile(output,"utf8");
@@ -90,6 +95,7 @@ test("sync counts public branch history, reuses conditional results and avoids b
   generation++;
   assert.deepEqual(await sync(username,options),result);
   assert.equal(checks,2);
+  assert.equal(readmes,1);
   generation++;
   assert.deepEqual(await sync(username,options),result);
   assert.equal(await readFile(output,"utf8"),original);

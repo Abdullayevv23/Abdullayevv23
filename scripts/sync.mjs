@@ -2,6 +2,7 @@ import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { settings, eligible, siteCount, activity } from "./stats-data.mjs";
+import { classify } from "./discovery.mjs";
 
 const endpoint = "https://api.github.com";
 const calendarQuery = `query PublicCalendar($login: String!) {
@@ -227,7 +228,7 @@ export async function sync(
           continue;
         const repo = repository(item, username);
         repo.isFork = item.fork === true;
-        if (eligible(item)) selected.set(repo.name.toLowerCase(), { name: repo.name, fork: Boolean(item.fork) });
+        if (eligible(item)) selected.set(repo.name.toLowerCase(), { ...repo, topics:item.topics, fork:repo.isFork });
         seen.set(repo.name.toLowerCase(), repo);
       }
       if (list.length < 100) break;
@@ -288,7 +289,18 @@ export async function sync(
         const history = item.fork ? { value: null, etag: null } :
           await request(base + "/commits?per_page=1", options, null,
             { etag: old?.commitsTag, value: old?.commits });
-        repositories.push({ name: item.name, commits: history.value, commitsTag: history.etag,
+        const previousRepo = cached?.repos.find(r=>r.name===item.name);
+        let category=old?.category;
+        if(!category || previousRepo?.updatedAt!==item.updatedAt || old.commits!==history.value){
+          let readme="";
+          try {
+            const file=await request(base+"/readme",options);
+            if(file.encoding==="base64" && typeof file.content==="string")
+              readme=Buffer.from(file.content.slice(0,12000),"base64").toString("utf8");
+          } catch { /* README is optional. Classify from other public metadata. */ }
+          category=classify(item,readme,langs.value);
+        }
+        repositories.push({ name: item.name, category, commits: history.value, commitsTag: history.etag,
           languages: langs.value, languagesTag: langs.etag });
       }
       data.analytics = { repositories, sites: await siteCount(settings.publicSites, fetcher) };
