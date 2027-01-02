@@ -45,6 +45,6 @@ Area | Details
   <img width="100%" src="assets/generated/stats-activity.svg" alt="10 contributions over 90 days. Peak 2026-12-24 · 5.">
 </picture>
 
-<img width="100%" src="assets/generated/stats-calendar.svg" alt="Public contribution calendar · 2026-01-02 to 2027-01-01">
+<img width="100%" src="assets/generated/stats-calendar.svg" alt="Public contribution calendar · 2026-01-03 to 2027-01-02">
 
-Public data · Profile excluded from code metrics · Snapshot 2027-01-01 00:47 UTC
+Public data · Profile excluded from code metrics · Snapshot 2027-01-02 00:11 UTC
